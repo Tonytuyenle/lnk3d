@@ -126,6 +126,12 @@ function KeScene() {
      ẩn các mặt quay lưng lại và xếp lớp từ xa tới gần. */
   function mount(room, opts = {}) {
     let FACES = [];
+    // Điện thoại / máy tính bảng: vẽ mỗi lớp ở nửa độ phân giải (2 px/cm) để không vượt
+    // bộ nhớ đồ họa của máy (iPhone vẽ mỗi lớp ở độ nét x3 → dễ trắng trơn khung 3D).
+    // HS bù lại thu phóng để kệ trông y hệt bản máy tính.
+    const dienThoai = !opts.static && (Math.min(screen.width, screen.height) < 820 ||
+      !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));
+    const S = opts.S || (dienThoai ? 2 : 4), HS = 4 / S;
     if (!document.getElementById('ke-scene-css')) {
       const st = document.createElement('style'); st.id = 'ke-scene-css'; st.textContent = CSS; document.head.appendChild(st);
     }
@@ -134,7 +140,7 @@ function KeScene() {
       <div class="ke-note">${('ontouchstart' in window) ? 'Vuốt để xoay kệ · chụm 2 ngón để phóng to' : 'Kéo để xoay quanh kệ · cuộn chuột hoặc dùng thanh Thu phóng'}</div>`;
     const bar = room.querySelector('.ke-bar'), unit = room.querySelector('.ke-unit'), zoomer = room.querySelector('.ke-zoomer');
     bar.innerHTML = VIEWS.map((v, i) => `<button type="button" data-v="${i}">${v[0]}</button>`).join('') +
-      `<label>Thu phóng <input type="range" min="10" max="160" value="55"></label>`;
+      `<label>Thu phóng <input type="range" min="10" max="${Math.round(160 * HS)}" value="55"></label>`;
     const zoom = bar.querySelector('input');
     let ry = -38, rx = -12;
     if (opts.static) { bar.style.display = 'none'; room.querySelector('.ke-note').style.display = 'none'; room.style.cursor = 'default'; }
@@ -169,7 +175,7 @@ function KeScene() {
     function fit() {
       const w = room.clientWidth || innerWidth, h = room.clientHeight || innerHeight;
       const nho = w < 600, kw = opts.static ? 1450 : (nho ? 1180 : 1650), kh = opts.static ? 1150 : (nho ? 1050 : 1250), du = opts.static ? 0 : (nho ? 50 : 90);
-      zoom.value = Math.round(Math.max(10, Math.min(w / kw, (h - du) / kh) * 100)); apply();
+      zoom.value = Math.round(Math.max(10, Math.min(w / kw, (h - du) / kh) * 100 * HS)); apply();
     }
     function mark(i) { bar.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', +b.dataset.v === i)); }
     function setView(i, instant) {
@@ -188,7 +194,7 @@ function KeScene() {
       // 1 ngón / chuột: kéo để xoay · 2 ngón: chụm để phóng to/thu nhỏ · con lăn chuột: phóng to/thu nhỏ
       const ngon = new Map(); let drag = null, chum = null;
       const kc2 = () => { const [a, b] = [...ngon.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
-      const gioiHan = v => Math.max(10, Math.min(160, v));
+      const gioiHan = v => Math.max(10, Math.min(160 * HS, v));
       room.addEventListener('pointerdown', e => {
         if (e.target.closest('.ke-bar')) return;
         ngon.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -225,7 +231,10 @@ function KeScene() {
       function face(w, h, tf, bg, html, cls, meta) {
         const d = document.createElement('div'); d.className = cls || 'fc';
         d.style.cssText = `width:${px(w)};height:${px(h)};left:${px(-w / 2)};top:${px(-h / 2)};transform:${tf};background:${bg || 'transparent'}`;
-        if (html) d.innerHTML = html; unit.appendChild(d);
+        // nội dung luôn dàn trang theo 4 px/cm rồi thu theo S, nên chữ/ảnh giữ đúng bố cục
+        if (html) d.innerHTML = S === 4 ? html
+          : `<div style="position:relative;width:${w * 4}px;height:${h * 4}px;transform:scale(${S / 4});transform-origin:0 0">${html}</div>`;
+        unit.appendChild(d);
         if (meta) { d._m = meta; FACES.push(d); }
         return d;
       }
@@ -238,7 +247,11 @@ function KeScene() {
           py: [w, d, T(cx, y1, cz) + ' rotateX(90deg)', { c: [cx, y1, cz], n: [0, 1, 0], ...ngang(y1) }],
           ny: [w, d, T(cx, y0, cz) + ' rotateX(-90deg)', { c: [cx, y0, cz], n: [0, -1, 0], ...ngang(y0) }]
         };
-        for (const k in sides) { const [a, b, tf, m] = sides[k]; const v = f[k] || []; face(a, b, tf, v[0] || o.c, v[1], null, m); }
+        for (const k in sides) {
+          if (k === 'ny' && !o.ny) continue;          // mặt đáy: camera luôn nhìn từ trên xuống nên không bao giờ thấy
+          if (o.only && o.only.indexOf(k) < 0) continue;
+          const [a, b, tf, m] = sides[k]; const v = f[k] || []; face(a, b, tf, v[0] || o.c, v[1], null, m);
+        }
       }
       function sprite(x, y, z, w, h, html, o = {}) {
         const r = (o.ry || 0) * Math.PI / 180;
@@ -343,7 +356,7 @@ function KeScene() {
       const span = (ZFI - 16) - (ZBI + 18);
       const HOOK_Z = Array.from({ length: cols }, (_, i) => cols === 1 ? 0 : (ZFI - 16) - i * span / (cols - 1));
       [174, 124].forEach((hy, ri) => HOOK_Z.forEach((hz, ci) => {
-        box(-46, -14, hy - 0.6, hy + 0.6, hz - 0.6, hz + 0.6, { c: 'linear-gradient(#fff,#999)' });
+        box(-46, -14, hy - 0.6, hy + 0.6, hz - 0.6, hz + 0.6, { c: 'linear-gradient(#fff,#999)', only: ['nx', 'py', 'pz', 'nz'] });
         [[-42, 24], [-34, 26], [-26, 28]].forEach(([x, dia], k) => {
           const H = dia * 190 / 110; sprite(x, hy - H + H * 12 / 190, hz + (k - 1) * 1.2, dia, H, hangPan, { ry: -90 });
         });

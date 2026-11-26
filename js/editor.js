@@ -28,7 +28,7 @@ const hoiNhap = (msg, giaTri) => _hop(msg, { nhap: giaTri, ok: 'Lưu' });
 
 /* ---------- đọc / ghi theo đường dẫn "banner.eyebrow", "faces.pots.rows.0" ---------- */
 function getPath(o, p) { return p.split('.').reduce((a, k) => a == null ? a : a[k], o); }
-function setPath(o, p, v) { const ks = p.split('.'), last = ks.pop(); const t = ks.reduce((a, k) => a[k] ??= {}, o); t[last] = v; }
+function setPath(o, p, v) { const ks = p.split('.'), last = ks.pop(); const t = ks.reduce((a, k) => { if (a[k] == null) a[k] = {}; return a[k]; }, o); t[last] = v; }
 
 /* ---------- vẽ lại + tự lưu ---------- */
 let _tVe = 0, _tLuu = 0;
@@ -54,7 +54,7 @@ function veDanhSachThietKe() {
 /* ---------- chọn sản phẩm ---------- */
 function nhomSanPham() {
   const g = {};
-  Object.values(APP.P).forEach(p => (g[p.cat || 'Khác'] ??= []).push(p));
+  Object.values(APP.P).forEach(p => { const c = p.cat || 'Khác'; (g[c] = g[c] || []).push(p); });
   Object.values(g).forEach(a => a.sort((x, y) => x.name.localeCompare(y.name, 'vi')));
   return g;
 }

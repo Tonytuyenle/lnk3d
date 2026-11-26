@@ -6,6 +6,20 @@
 <meta name="theme-color" content="#6F8F5E">
 <title>Phần mềm thiết kế – LOCK&amp;KING</title>
 <link rel="stylesheet" href="css/style.css">
+<script>
+  /* Báo lỗi ngay trên màn hình (viết kiểu JS cũ để chạy được cả trên trình duyệt đời cũ) */
+  function hienLoi(m) {
+    var b = document.getElementById('loiBanner');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'loiBanner';
+      b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#B3261E;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.45 Arial,sans-serif';
+      (document.body || document.documentElement).appendChild(b);
+    }
+    b.textContent = 'Lỗi: ' + m + ' — hãy chụp màn hình này gửi người hỗ trợ.';
+  }
+  window.addEventListener('error', function (e) { hienLoi(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason; hienLoi(String(r && (r.message || r.code) || r)); });
+</script>
 </head>
 <body>
 <header class="top">
@@ -42,7 +56,7 @@
     <div id="panel" class="panel"></div>
     <div class="status" id="status">Sẵn sàng</div>
   </aside>
-  <section id="view" class="view" aria-label="Xem kệ 3D"></section>
+  <section id="view" class="view" aria-label="Xem kệ 3D"><div class="loading">Đang tải kệ 3D và thư viện sản phẩm…<br><small>Lần đầu mở cần tải khoảng 3,6 MB</small></div></section>
 </main>
 
 <dialog id="dlgUp">
