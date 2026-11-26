@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phần mềm thiết kế – LOCK&amp;KING</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img id="brandLogo" alt="LOCK&amp;KING">
+    <div><b>Phần mềm thiết kế</b><span>Kệ trưng bày LOCK&amp;KING</span></div>
+  </div>
+  <div class="designbar">
+    <label for="designSel" class="lbl">Mẫu kệ</label>
+    <select id="designSel"></select>
+    <button type="button" id="btnNew">+ Mẫu mới</button>
+    <button type="button" id="btnDup">Nhân bản</button>
+    <button type="button" id="btnDel" class="ghost">Xóa</button>
+  </div>
+  <div class="actions">
+    <button type="button" id="btnPDF" class="primary" title="Tạo PDF 6 trang phối cảnh của mẫu kệ đang mở">Xuất PDF</button>
+    <button type="button" id="btnExport" title="Tải về một file HTML để gửi cho mọi người xem và xoay kệ 3D">Xuất file xem 3D</button>
+    <button type="button" id="btnBackup" title="Tải về toàn bộ mẫu kệ và sản phẩm đã thêm">Sao lưu</button>
+    <label class="btn" for="fileImport" title="Nạp lại file sao lưu, hoặc file người khác gửi">Nhập dữ liệu</label>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="side">
+    <nav class="tabs">
+      <button type="button" data-tab="chung" class="on">Chung</button>
+      <button type="button" data-tab="banner">Banner</button>
+      <button type="button" data-tab="noi">Hông nồi</button>
+      <button type="button" data-tab="chao">Hông chảo</button>
+      <button type="button" data-tab="sau">Mặt sau</button>
+      <button type="button" data-tab="sanpham">Sản phẩm</button>
+    </nav>
+    <div id="panel" class="panel"></div>
+    <div class="status" id="status">Sẵn sàng</div>
+  </aside>
+  <section id="view" class="view" aria-label="Xem kệ 3D"></section>
+</main>
+
+<dialog id="dlgUp">
+  <form class="dlg">
+    <h2>Thêm sản phẩm mới</h2>
+    <div class="up-grid">
+      <div class="prev"><canvas id="upCanvas" width="1" height="1"></canvas><p id="upInfo"></p></div>
+      <div class="up-form">
+        <label class="f"><span>Ảnh sản phẩm</span><input type="file" id="upFile" accept="image/*"></label>
+        <label class="f"><span>Tên sản phẩm</span><input id="upName" placeholder="VD: Chảo chống dính 28cm"></label>
+        <label class="f"><span>Nhóm</span><input id="upCat" list="catList" placeholder="VD: Chảo, Bộ nồi, Đồ điện…"></label>
+        <datalist id="catList"></datalist>
+        <label class="f chk"><input type="checkbox" id="upNoCut"><span>Ảnh đã tách nền sẵn (PNG nền trong suốt)</span></label>
+        <label class="f"><span>Độ nhạy tách nền: <b id="upTolV">12</b></span><input type="range" id="upTol" min="2" max="40" value="12"></label>
+        <label class="f chk"><input type="checkbox" id="upBright"><span>Xóa cả vệt sàn/bóng trắng dưới đáy sản phẩm</span></label>
+        <label class="f"><span>Bỏ logo ở phần trên ảnh: <b id="upTopV">19%</b></span><input type="range" id="upTop" min="0" max="40" value="19"></label>
+      </div>
+    </div>
+    <menu><button type="button" id="upCancel" class="ghost">Hủy</button><button type="button" id="upSave" class="primary" disabled>Lưu sản phẩm</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlgMsg">
+  <form class="dlg small">
+    <p id="msgText"></p>
+    <input id="msgInput" hidden>
+    <menu><button type="button" id="msgCancel" class="ghost">Hủy</button><button type="button" id="msgOk" class="primary">Đồng ý</button></menu>
+  </form>
+</dialog>
+
+<!-- Thứ tự nạp: dữ liệu → bộ dựng 3D → lưu trữ → tách nền → giao diện → xuất file → khởi động -->
+<script src="js/du-lieu-san-pham.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cutout.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/export.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
