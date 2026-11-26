@@ -9,7 +9,11 @@ Phần mềm thiết kế **kệ đảo trưng bày 3D** cho LOCK&KING: chọn s
 
 ## 1. Cách mở
 
-**Trên web (dùng chung cả nhóm):** https://claude.ai/artifact/XhaGb5uKqEvpeLZmmtGZqN
+**Link công khai (GitHub Pages, mở được trên mọi điện thoại/máy tính):** https://tonytuyenle.github.io/lnk3d/
+- Mỗi người lưu dữ liệu riêng trong trình duyệt của mình (giống bản trên máy). Chuyển cho nhau bằng **Sao lưu** → **Nhập dữ liệu**.
+- Mỗi lần đẩy code mới lên nhánh `main` của kho GitHub, link này tự cập nhật sau khoảng 1 phút.
+
+**Trên claude.ai (dùng chung cả nhóm):** https://claude.ai/artifact/XhaGb5uKqEvpeLZmmtGZqN
 - Mẫu kệ và sản phẩm thêm mới lưu chung: ai lưu thì người khác mở link là thấy.
 - Người được chia sẻ ở mức *Chỉ xem* thì xem được nhưng không lưu thay đổi.
 
