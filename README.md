@@ -37,6 +37,8 @@ Kệ đảo có 4 mặt:
 | **Hông trái** | Vách treo chảo (2 hàng móc) + bậc trưng bày phía dưới |
 | **Mặt sau** | Kệ 3 tầng bày đồ điện; có thể đặt thêm một món lên trên (vd: nồi trên bếp từ) |
 
+**Trên điện thoại / máy tính bảng:** khung 3D ghim ở nửa trên màn hình, thanh thẻ ghim ngay dưới, bảng sửa cuộn bên dưới. Vuốt một ngón để xoay kệ, **chụm hai ngón** để phóng to/thu nhỏ; xoay ngang máy thì kệ tự vừa lại màn hình.
+
 Khi bấm sang thẻ nào, khung 3D **tự xoay** tới mặt đó. Mọi thay đổi **tự lưu** (xem dòng trạng thái dưới bảng bên trái).
 
 ---

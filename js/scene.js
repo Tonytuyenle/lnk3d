@@ -27,6 +27,8 @@ function KeScene() {
 .ke-bar button.on,.ke-bar button:hover{background:var(--k1);border-color:var(--k1);color:#fff}
 .ke-bar label{flex:none;color:#ddd;font-size:12px;white-space:nowrap}
 .ke-bar input{accent-color:var(--k1);width:90px;vertical-align:middle}
+.ke-bar{scrollbar-width:none}.ke-bar::-webkit-scrollbar{display:none}
+@media (max-width:600px){.ke-bar{top:6px;left:6px;right:6px;padding:5px 6px;gap:4px}.ke-bar button{font-size:11.5px;padding:7px 9px}.ke-bar label{display:none}.ke-stage{top:57%}}
 .ke-note{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:12px;color:#ddd;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 .ke-stage{position:absolute;left:50%;top:54%;width:0;height:0;perspective:3400px;perspective-origin:50% -150px}
 .ke-zoomer{position:absolute;transform:scale(var(--zoom,.55));transform-style:preserve-3d}
@@ -129,7 +131,7 @@ function KeScene() {
     }
     room.classList.add('ke-room');
     room.innerHTML = DEFS + `<div class="ke-bar"></div><div class="ke-stage"><div class="ke-zoomer"><div class="ke-unit"></div></div></div>
-      <div class="ke-note">Kéo để xoay quanh kệ · cuộn chuột hoặc dùng thanh Thu phóng</div>`;
+      <div class="ke-note">${('ontouchstart' in window) ? 'Vuốt để xoay kệ · chụm 2 ngón để phóng to' : 'Kéo để xoay quanh kệ · cuộn chuột hoặc dùng thanh Thu phóng'}</div>`;
     const bar = room.querySelector('.ke-bar'), unit = room.querySelector('.ke-unit'), zoomer = room.querySelector('.ke-zoomer');
     bar.innerHTML = VIEWS.map((v, i) => `<button type="button" data-v="${i}">${v[0]}</button>`).join('') +
       `<label>Thu phóng <input type="range" min="10" max="160" value="55"></label>`;
@@ -166,7 +168,7 @@ function KeScene() {
     }
     function fit() {
       const w = room.clientWidth || innerWidth, h = room.clientHeight || innerHeight;
-      const kw = opts.static ? 1450 : 1650, kh = opts.static ? 1150 : 1250, du = opts.static ? 0 : 90;
+      const nho = w < 600, kw = opts.static ? 1450 : (nho ? 1180 : 1650), kh = opts.static ? 1150 : (nho ? 1050 : 1250), du = opts.static ? 0 : (nho ? 50 : 90);
       zoom.value = Math.round(Math.max(10, Math.min(w / kw, (h - du) / kh) * 100)); apply();
     }
     function mark(i) { bar.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', +b.dataset.v === i)); }
@@ -183,14 +185,27 @@ function KeScene() {
     if (!opts.static) {
       bar.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setView(+b.dataset.v); });
       zoom.addEventListener('input', apply);
-      let drag = null;
-      room.addEventListener('pointerdown', e => { if (e.target.closest('.ke-bar')) return; drag = { x: e.clientX, y: e.clientY, ry, rx }; mark(-1); });
+      // 1 ngón / chuột: kéo để xoay · 2 ngón: chụm để phóng to/thu nhỏ · con lăn chuột: phóng to/thu nhỏ
+      const ngon = new Map(); let drag = null, chum = null;
+      const kc2 = () => { const [a, b] = [...ngon.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+      const gioiHan = v => Math.max(10, Math.min(160, v));
+      room.addEventListener('pointerdown', e => {
+        if (e.target.closest('.ke-bar')) return;
+        ngon.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ngon.size === 2) { chum = { d: kc2(), z: +zoom.value }; drag = null; }
+        else if (ngon.size === 1) { drag = { x: e.clientX, y: e.clientY, ry, rx }; mark(-1); }
+      });
       addEventListener('pointermove', e => {
+        if (ngon.has(e.pointerId)) ngon.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (chum && ngon.size === 2) { zoom.value = gioiHan(Math.round(chum.z * kc2() / chum.d)); apply(); return; }
         if (!drag) return;
         ry = drag.ry + (e.clientX - drag.x) * .35; rx = Math.max(-40, Math.min(4, drag.rx - (e.clientY - drag.y) * .15)); apply();
       });
-      addEventListener('pointerup', () => drag = null);
-      room.addEventListener('wheel', e => { e.preventDefault(); zoom.value = Math.max(20, Math.min(160, +zoom.value - Math.sign(e.deltaY) * 4)); apply(); }, { passive: false });
+      const nhaTay = e => { ngon.delete(e.pointerId); if (ngon.size < 2) chum = null; if (!ngon.size) drag = null; };
+      addEventListener('pointerup', nhaTay); addEventListener('pointercancel', nhaTay);
+      room.addEventListener('wheel', e => { e.preventDefault(); zoom.value = gioiHan(+zoom.value - Math.sign(e.deltaY) * 4); apply(); }, { passive: false });
+      // xoay ngang/dọc điện thoại hoặc đổi cỡ khung: tự vừa lại
+      if (window.ResizeObserver) { let w0 = 0, h0 = 0; new ResizeObserver(() => { const w = room.clientWidth, h = room.clientHeight; if (w && h && (Math.abs(w - w0) > 40 || Math.abs(h - h0) > 40)) { w0 = w; h0 = h; fit(); } }).observe(room); }
     }
 
     /* ---------------- dựng kệ từ dữ liệu thiết kế ---------------- */
