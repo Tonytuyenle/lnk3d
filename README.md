@@ -1,6 +1,14 @@
-# Phần mềm thiết kế – Kệ trưng bày LOCK&KING
+# Phần mềm thiết kế LOCK&KING
 
-Phần mềm thiết kế **kệ đảo trưng bày 3D** cho LOCK&KING: chọn sản phẩm cho từng tầng kệ, đổi màu kệ, sửa banner, xoay xem mọi góc và xuất file để gửi cho mọi người.
+Một phần mềm, **3 chế độ** – chọn bằng nút trên thanh trên cùng:
+
+| Chế độ | Làm được gì | Link mở thẳng |
+|---|---|---|
+| **Kệ trưng bày** | Kệ đảo 3D 4 mặt: chọn sản phẩm từng tầng, đổi màu, sửa banner, xuất PDF / file xem 3D | https://tonytuyenle.github.io/lnk3d/ |
+| **Xe tải quảng cáo** | Xe tải nhẹ 3D dán decal: sửa tên NPP, hotline, khẩu hiệu, màu; xem trước từng tấm; **xuất bản in PDF đúng kích thước thật** | https://tonytuyenle.github.io/lnk3d/#xe |
+| **Văn phòng** | Phòng làm việc – tiếp khách thương hiệu 3D: vách logo phát sáng, bàn làm việc, tủ kính, kệ treo, sofa, bàn trà, cây xanh. Tùy chọn màu tường, tông gỗ, sofa, vật liệu vách logo | https://tonytuyenle.github.io/lnk3d/#vp |
+
+Phần mềm nhớ chế độ dùng lần trước. Ảnh phối cảnh có sẵn: `xe-tai/anh-3D/` (7 góc xe) và `van-phong/anh-3D/` (6 góc phòng).
 
 - Chạy bằng trình duyệt (Chrome, Edge, Cốc Cốc…), **không cần cài đặt**, **không cần Internet**.
 - Dữ liệu chỉ nằm trên máy của bạn, không gửi đi đâu.
@@ -12,8 +20,6 @@ Phần mềm thiết kế **kệ đảo trưng bày 3D** cho LOCK&KING: chọn s
 **Link công khai (GitHub Pages, mở được trên mọi điện thoại/máy tính):** https://tonytuyenle.github.io/lnk3d/
 - Mỗi người lưu dữ liệu riêng trong trình duyệt của mình (giống bản trên máy). Chuyển cho nhau bằng **Sao lưu** → **Nhập dữ liệu**.
 - Mỗi lần đẩy code mới lên nhánh `main` của kho GitHub, link này tự cập nhật sau khoảng 1 phút.
-
-**Thiết kế dán xe tải (xe 3D + bản in đúng kích thước):** https://tonytuyenle.github.io/lnk3d/xe-tai/ – mã nguồn trong thư mục `xe-tai/`.
 
 **Trên claude.ai (dùng chung cả nhóm):** https://claude.ai/artifact/XhaGb5uKqEvpeLZmmtGZqN
 - Mẫu kệ và sản phẩm thêm mới lưu chung: ai lưu thì người khác mở link là thấy.

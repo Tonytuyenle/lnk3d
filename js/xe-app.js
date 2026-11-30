@@ -14,15 +14,17 @@
   let xe = null, D = null, daKhoi = false;
 
   /* ---------- chuyển chế độ ---------- */
+  const CHE_DO = ['ke', 'xe', 'vp'];
   function datCheDo(m, ghiNho) {
-    document.body.classList.toggle('mode-xe', m === 'xe');
-    document.body.classList.toggle('mode-ke', m !== 'xe');
-    document.querySelector('main.app:not(.app-xe)').hidden = m === 'xe';
-    document.querySelector('main.app-xe').hidden = m !== 'xe';
+    if (CHE_DO.indexOf(m) < 0) m = 'ke';
+    CHE_DO.forEach(k => document.body.classList.toggle('mode-' + k, k === m));
+    document.querySelectorAll('main[data-app]').forEach(el => el.hidden = el.dataset.app !== m);
     document.querySelectorAll('.modes [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     if (ghiNho) { try { localStorage.setItem(KHOA_CHE_DO, m); } catch (e) { } }
-    try { history.replaceState(null, '', location.pathname + location.search + (m === 'xe' ? '#xe' : '')); } catch (e) { }
-    if (m === 'xe') khoiXe(); else if (typeof APP !== 'undefined' && APP.view) APP.view.fit();
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'ke' ? '' : '#' + m)); } catch (e) { }
+    if (m === 'xe') khoiXe();
+    else if (m === 'vp') VP_APP.khoi();
+    else if (typeof APP !== 'undefined' && APP.view) APP.view.fit();
   }
   document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) datCheDo(b.dataset.mode, true); });
 
@@ -93,7 +95,6 @@
   /* ---------- chế độ lúc mở phần mềm ---------- */
   let m = 'ke';
   try { m = localStorage.getItem(KHOA_CHE_DO) || 'ke'; } catch (e) { }
-  if (location.hash === '#xe') m = 'xe';
-  if (location.hash === '#ke') m = 'ke';
+  if (CHE_DO.indexOf(location.hash.slice(1)) >= 0) m = location.hash.slice(1);
   datCheDo(m, false);
 })();

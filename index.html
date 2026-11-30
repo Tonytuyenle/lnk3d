@@ -31,6 +31,7 @@
   <nav class="modes" aria-label="Chọn loại thiết kế">
     <button type="button" data-mode="ke" class="on">Kệ trưng bày</button>
     <button type="button" data-mode="xe">Xe tải quảng cáo</button>
+    <button type="button" data-mode="vp">Văn phòng</button>
   </nav>
   <div class="designbar ke-only">
     <label for="designSel" class="lbl">Mẫu kệ</label>
@@ -51,7 +52,7 @@
   </div>
 </header>
 
-<main class="app">
+<main class="app" data-app="ke">
   <aside class="side">
     <nav class="tabs">
       <button type="button" data-tab="chung" class="on">Chung</button>
@@ -68,7 +69,7 @@
 </main>
 
 <!-- ===== CHẾ ĐỘ XE TẢI QUẢNG CÁO ===== -->
-<main class="app app-xe" hidden>
+<main class="app app-xe" data-app="xe" hidden>
   <aside class="xside">
     <h2>Nội dung trên xe</h2>
     <label class="f"><span>Tên nhà phân phối</span><input data-xk="npp" autocomplete="off"></label>
@@ -89,6 +90,19 @@
       <h2>Bản dán phẳng <small>kích thước thật để gửi xưởng in</small></h2>
       <div id="xePreviews" class="xpreviews"></div>
     </div>
+  </section>
+</main>
+
+<!-- ===== CHẾ ĐỘ VĂN PHÒNG ===== -->
+<main class="app app-xe app-vp" data-app="vp" hidden>
+  <aside class="xside">
+    <h2>Phòng làm việc – tiếp khách</h2>
+    <p class="hint">Phòng mẫu 3,6 m × 5 m, trần 2,9 m: vách logo LOCK&amp;KING phát sáng giữa 2 mảng gỗ lam, bàn làm việc, tủ kính kịch trần, kệ gỗ treo tường, bộ sofa tiếp khách với bàn trà oval, cây xanh, đèn âm trần.</p>
+    <div id="vpOpts" class="vp-opts"></div>
+    <button type="button" id="btnVpReset" class="ghost">Khôi phục mẫu chuẩn</button>
+  </aside>
+  <section class="xcontent">
+    <div id="vp" class="xview vview" aria-label="Văn phòng 3D"><div class="loading">Đang dựng phòng 3D…</div></div>
   </section>
 </main>
 
@@ -131,6 +145,8 @@
 <script src="js/main.js"></script>
 <script src="js/xe-artwork.js"></script>
 <script src="js/xe-3d.js"></script>
+<script src="js/vp-3d.js"></script>
+<script src="js/vp-app.js"></script>
 <script src="js/xe-app.js"></script>
 </body>
 </html>

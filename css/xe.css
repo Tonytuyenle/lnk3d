@@ -10,7 +10,7 @@
 .modes button:hover:not(.on) { color: var(--ink); }
 
 /* chỉ hiện phần của chế độ đang dùng */
-body.mode-ke .xe-only, body.mode-xe .ke-only { display: none !important; }
+body:not(.mode-ke) .ke-only, body:not(.mode-xe) .xe-only { display: none !important; }
 main.app[hidden] { display: none !important; }
 
 /* khu làm việc xe tải */
@@ -51,4 +51,17 @@ body.shot .app-xe .xview { height: 100vh; }
 @media (max-width: 480px) {
   .modes { flex: 1 1 100%; order: 2; }
   .modes button { flex: 1; }
+}
+
+/* chế độ Văn phòng */
+.app-vp .vview { height: 100%; min-height: 420px; flex: 1; }
+.app-vp .xcontent { overflow: hidden; }
+.vp-opts { display: flex; flex-direction: column; gap: 12px; }
+body.shot .app-vp .xside, body.shot .vp-bar, body.shot .vp-note { display: none !important; }
+body.shot .app-vp .xcontent { height: 100vh; }
+body.shot .app-vp { display: block; height: 100vh; }
+body.shot .app-vp .vview { height: 100vh; }
+@media (max-width: 900px) {
+  .app-vp .vview { height: 58vh; height: 58svh; min-height: 320px; flex: none; }
+  .app-vp .xcontent { overflow: visible; }
 }
