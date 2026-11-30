@@ -131,4 +131,5 @@ Ghi chú cho người sửa code:
 - Khi in, trình duyệt bỏ chế độ sắp xếp chiều sâu 3D, nên trang in gọi `KeScene().mount(el, { static: true })`: bộ dựng tự ẩn các mặt quay lưng và xếp lớp (z-index) từ xa tới gần cho từng góc nhìn (hàm `xepLop` trong `scene.js`).
 - Hàm `KeScene()` tự chứa toàn bộ CSS và mã dựng; nút **Xuất file xem 3D** chép nguyên hàm này vào file xuất, nên sửa `scene.js` là file xuất cũng đổi theo.
 - Một mẫu kệ là một object JSON: `theme` (3 màu), `banner` (chữ, sản phẩm chính), `faces.pots.rows`, `faces.back.rows` (3 tầng, mỗi tầng là danh sách mã sản phẩm; ở mặt sau một ô có thể là `[mã, mã_đặt_lên_trên]`), `faces.pans` (biển, số móc, bậc dưới). Mẫu chuẩn nằm trong hàm `thietKeMacDinh()` của `store.js`.
+- Mỗi lần sửa JS/CSS rồi đẩy lên GitHub, đổi số `?v=…` ở các thẻ `<script>`/`<link>` trong `index.html` để trình duyệt tải bản mới, không dùng lẫn bản cũ trong bộ nhớ đệm.
 - Dữ liệu lưu trong IndexedDB tên `phan-mem-thiet-ke-lockking` (2 kho: `designs`, `products`).
