@@ -97,12 +97,21 @@
 <main class="app app-xe app-vp" data-app="vp" hidden>
   <aside class="xside">
     <h2>Phòng làm việc – tiếp khách</h2>
-    <p class="hint">Phòng mẫu 3,6 m × 5 m, trần 2,9 m: vách logo LOCK&amp;KING phát sáng giữa 2 mảng gỗ lam, bàn làm việc, tủ kính kịch trần, kệ gỗ treo tường, bộ sofa tiếp khách với bàn trà oval, cây xanh, đèn âm trần.</p>
-    <div id="vpOpts" class="vp-opts"></div>
-    <button type="button" id="btnVpReset" class="ghost">Khôi phục mẫu chuẩn</button>
+    <nav class="vp-kieu" aria-label="Cách xem">
+      <button type="button" data-kieu="anh" class="on">Ảnh gốc</button>
+      <button type="button" data-kieu="3d">Mô hình 3D</button>
+    </nav>
+    <p class="hint vp-chi-anh">Ảnh gốc văn phòng thương hiệu LOCK&amp;KING, giữ nguyên như bản bạn cung cấp. Bấm vào ảnh để xem cỡ lớn.</p>
+    <div class="vp-chi-3d">
+      <p class="hint">Mô hình 3D dựng theo ảnh gốc để xoay xem các góc và thử đổi vật liệu: phòng 3,6 m × 5 m, trần 2,9 m.</p>
+      <div id="vpOpts" class="vp-opts"></div>
+      <button type="button" id="btnVpReset" class="ghost">Khôi phục mẫu chuẩn</button>
+    </div>
   </aside>
   <section class="xcontent">
-    <div id="vp" class="xview vview" aria-label="Văn phòng 3D"><div class="loading">Đang dựng phòng 3D…</div></div>
+    <div id="vpAnh" class="vp-anh vp-chi-anh"><a href="van-phong/van-phong-goc.webp" target="_blank" rel="noopener" title="Xem ảnh cỡ lớn">
+      <img src="van-phong/van-phong-goc.webp" alt="Văn phòng thương hiệu LOCK&amp;KING – ảnh gốc"></a></div>
+    <div id="vp" class="xview vview vp-chi-3d" aria-label="Văn phòng 3D"><div class="loading">Đang dựng phòng 3D…</div></div>
   </section>
 </main>
 

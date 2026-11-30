@@ -27,8 +27,26 @@ window.VP_APP = (function () {
     veTuyChon(); if (vp) vp.render(O, { c: LOGO.c, wc: LOGO.wc });
   });
 
-  async function khoi() {
+  /* Cách xem: 'anh' = ảnh gốc (mặc định), '3d' = mô hình 3D. Nhớ lựa chọn lần trước. */
+  const KHOA_KIEU = 'van-phong-cach-xem';
+  let kieu = 'anh';
+  try { kieu = localStorage.getItem(KHOA_KIEU) || 'anh'; } catch (e) { }
+  const q0 = new URLSearchParams(location.search);
+  if (q0.has('shot') || q0.has('view')) kieu = '3d';
+  function datKieu(k) {
+    kieu = k; try { localStorage.setItem(KHOA_KIEU, k); } catch (e) { }
+    document.querySelector('main.app-vp').classList.toggle('kieu-3d', k === '3d');
+    document.querySelectorAll('.vp-kieu [data-kieu]').forEach(b => b.classList.toggle('on', b.dataset.kieu === k));
+    if (k === '3d') dung3D();
+  }
+  document.querySelector('.vp-kieu').addEventListener('click', e => { const b = e.target.closest('[data-kieu]'); if (b) datKieu(b.dataset.kieu); });
+
+  function khoi() { datKieu(kieu); }
+
+  let dangDung = false;
+  async function dung3D() {
     if (vp) { vp.fit(); return; }
+    if (dangDung) return; dangDung = true;
     const t0 = Date.now();
     while (!(window.LOGO && window.SP_CO_SAN) && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 60));
     vp = VanPhong3D.mount(document.getElementById('vp'));
