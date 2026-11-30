@@ -41,12 +41,12 @@ window.VP_APP = (function () {
   if (phong === 'showroom' && kieu === '3d') kieu = 'anh3d';
 
   /* bày sản phẩm showroom */
-  let SR = { banDao: true, chon: JSON.parse(JSON.stringify(VP_CANH.SR_MAC_DINH)) };
+  let SR = { banDao: true, cay: true, chon: JSON.parse(JSON.stringify(VP_CANH.SR_MAC_DINH)) };
   try { const l = JSON.parse(doc(KHOA_SR) || 'null'); if (l && l.chon) SR = Object.assign(SR, l); } catch (e) { }
   if (q0.get('bandao') === '0') SR.banDao = false;
   const luuSR = () => ghi(KHOA_SR, JSON.stringify(SR));
   const dsSP = () => { const P = {}; (window.SP_CO_SAN || []).forEach(p => P[p.id] = p); if (typeof APP !== 'undefined' && APP && APP.P) Object.assign(P, APP.P); return P; };
-  const canh = () => phong === 'showroom' ? VP_CANH.showroom({ banDao: SR.banDao }) : VP_CANH.tiepKhach();
+  const canh = () => phong === 'showroom' ? VP_CANH.showroom({ banDao: SR.banDao, cay: SR.cay !== false }) : VP_CANH.tiepKhach();
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   function veKe() {
@@ -69,6 +69,7 @@ window.VP_APP = (function () {
     const o = s.closest('[data-o]').dataset.o; (SR.chon[o] = SR.chon[o] || []).push(s.value); doiSP();
   });
   document.getElementById('btnSrReset').addEventListener('click', () => { SR.chon = JSON.parse(JSON.stringify(VP_CANH.SR_MAC_DINH)); doiSP(); });
+  document.getElementById('srCay').addEventListener('change', e => { SR.cay = e.target.checked; luuSR(); if (a3) napA3(); });
   document.getElementById('srBanDao').addEventListener('change', e => { SR.banDao = e.target.checked; luuSR(); veKe(); capNhatAnh(); if (a3) napA3(); });
 
   function capNhatAnh() {
@@ -79,7 +80,7 @@ window.VP_APP = (function () {
     phong = p; phongDangHien = p; ghi(KHOA_PHONG, p);
     const m = document.querySelector('main.app-vp'); m.classList.toggle('phong-showroom', p === 'showroom');
     document.querySelectorAll('.vp-phong [data-phong]').forEach(b => b.classList.toggle('on', b.dataset.phong === p));
-    document.getElementById('srBanDao').checked = SR.banDao;
+    document.getElementById('srBanDao').checked = SR.banDao; document.getElementById('srCay').checked = SR.cay !== false;
     if (p === 'showroom') veKe();
     capNhatAnh();
     if (p === 'showroom' && kieu === '3d') datKieu('anh3d'); else if (kieu === 'anh3d') napA3();
@@ -109,7 +110,7 @@ window.VP_APP = (function () {
   async function napA3() {
     const el = document.getElementById('vpA3');
     if (!a3) a3 = VPAnh3D.mount(el);
-    const khoa = phong + (phong === 'showroom' ? (SR.banDao ? '+dao' : '') : '');
+    const khoa = phong + (phong === 'showroom' ? (SR.banDao ? '+dao' : '') + (SR.cay !== false ? '+cay' : '') : '');
     if (khoa === daNap) { a3.fit(); return; }
     daNap = khoa;
     if (phong === 'showroom') { const t0 = Date.now(); while (!window.SP_CO_SAN && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 60)); }

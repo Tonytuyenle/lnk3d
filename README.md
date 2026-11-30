@@ -6,7 +6,7 @@ Một phần mềm, **3 chế độ** – chọn bằng nút trên thanh trên c
 |---|---|---|
 | **Kệ trưng bày** | Kệ đảo 3D 4 mặt: chọn sản phẩm từng tầng, đổi màu, sửa banner, xuất PDF / file xem 3D | https://tonytuyenle.github.io/lnk3d/ |
 | **Xe tải quảng cáo** | Xe tải nhẹ 3D dán decal: sửa tên NPP, hotline, khẩu hiệu, màu; xem trước từng tấm; **xuất bản in PDF đúng kích thước thật** | https://tonytuyenle.github.io/lnk3d/#xe |
-| **Văn phòng** | 2 phòng: **Phòng tiếp khách** và **Showroom trưng bày**. **3D từ ảnh**: dựng 3D trực tiếp từ ảnh gốc (ở **Góc ảnh gốc** khớp từng điểm ảnh với ảnh thật), kéo để xoay, chụm/cuộn để lại gần. Showroom: bật/tắt **bàn đảo**, chọn **sản phẩm LOCK&KING cho từng ô kệ** (tự chia đều, tự vừa chiều cao). Kèm **Ảnh gốc** và **Mô hình** (chỉ phòng tiếp khách: thử đổi màu tường, gỗ, sofa) | https://tonytuyenle.github.io/lnk3d/#vp |
+| **Văn phòng** | 2 phòng: **Phòng tiếp khách** và **Showroom trưng bày**. **3D từ ảnh**: dựng 3D trực tiếp từ ảnh gốc (ở **Góc ảnh gốc** khớp từng điểm ảnh với ảnh thật), kéo để xoay, chụm/cuộn để lại gần. Showroom: bật/tắt **bàn đảo** và **cây xanh cạnh cột**, chọn **sản phẩm LOCK&KING cho từng ô kệ** (tự chia đều, tự vừa chiều cao). Kèm **Ảnh gốc** và **Mô hình** (chỉ phòng tiếp khách: thử đổi màu tường, gỗ, sofa) | https://tonytuyenle.github.io/lnk3d/#vp |
 
 Phần mềm nhớ chế độ dùng lần trước. Ảnh phối cảnh có sẵn: `xe-tai/anh-3D/` (7 góc xe) và `van-phong/anh-3D/` (6 góc phòng).
 
@@ -118,6 +118,7 @@ PhanMemThietKe/
     ├── export.js              Xuất file xem 3D, sao lưu, nhập dữ liệu
     ├── pdf.js                 Xuất PDF phối cảnh 6 trang (trang in A4 ngang)
     ├── vp-anh-goc.js          Ảnh gốc các phòng nhúng sẵn (để dựng 3D chạy cả khi mở file trên máy)
+    ├── vp-cay.js              Vẽ cây xanh trang trí (bàng Singapore, chậu gốm trắng) cho showroom
     ├── vp-anh3d.js            3D từ ảnh gốc: ước lượng máy ảnh, chiếu ngược ảnh lên tường/sàn/trần,
     │                          tách đồ nội thất thành tấm/khối riêng, đặt sản phẩm lên kệ
     ├── vp-canh.js             Dữ liệu từng phòng: máy ảnh, kích thước, đường viền đồ vật, các ô kệ,

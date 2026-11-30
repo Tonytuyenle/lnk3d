@@ -228,6 +228,19 @@ body.shot .a3-bar,body.shot .a3-note{display:none}`;
         tam(che, [(u0 - CX) * z / F, (v0 - CY) * z / F, z], [(u1 - u0) * z / F, 0, 0], [0, (v1 - v0) * z / F, 0], Math.round((u1 - u0) * tl), Math.round((v1 - v0) * tl));
         await nghi();
       }
+        await datTrangTri(goc, anhCua, dienThoai);
+  }
+
+    /* ---------- vật trang trí vẽ sẵn (cây xanh – js/vp-cay.js), đứng trên sàn ---------- */
+    async function datTrangTri(goc, anhCua, dienThoai) {
+      for (const t of cfg.trangTri || []) {
+        if (typeof veCayXanh !== 'function') continue;
+        const hm = t.cao, wm = t.rong, pxM = dienThoai ? 300 : 520;
+        const cv = veCayXanh(Math.round(wm * pxM), Math.round(hm * pxM), t.hat);
+        cv.dataset.vat = t.ten;
+        goc.appendChild(datMat(cv, [t.X - wm / 2, cfg.phong.HD - hm, t.Z], [wm, 0, 0], [0, hm, 0]));
+        await nghi();
+      }
     }
 
     /* ---------- sản phẩm trên kệ ---------- */

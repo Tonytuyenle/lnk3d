@@ -53,7 +53,7 @@ const VP_CANH = (() => {
     dao: ['bep_tu_den', 'chao_xao_sau_long_nap', 'bo_noi_5_mon', 'chao_inox_titanium'],
   };
   function showroom(o) {
-    const banDao = !o || o.banDao !== false;
+    const banDao = !o || o.banDao !== false, cay = !o || o.cay !== false;
     const CX = 724, CY = 560, F = 1100, D = 5.946, HD = 1.3946;
     const ke = SR_KE.map(([id, ten, y, x0, x1, tran, loai]) => ({
       id, ten, y, x0, x1, tran,
@@ -88,6 +88,8 @@ const VP_CANH = (() => {
       gioiHan: { yTrai: 18, yPhai: -18, pUp: 8, pDn: -6, gan: 1.2 },
       gocXem: [['Góc ảnh gốc', 0, 0, 0], ['Nhìn từ bên trái', 14, 1, 0.2], ['Nhìn từ bên phải', -14, 1, 0.2], ['Lại gần kệ', 0, 1, 1.15], ['Nhìn từ trên cao', 0, 7, 0.3]],
       doVat, ke,
+      /* cây bàng Singapore chậu gốm trắng đứng trước cột trắng bên trái */
+      trangTri: cay ? [{ ten: 'Cây xanh', X: -2.40, Z: 4.35, cao: 1.85, rong: 0.95, hat: 7 }] : [],
     };
   }
   return { tiepKhach, showroom, SR_KE, SR_MAC_DINH };
