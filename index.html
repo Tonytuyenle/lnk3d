@@ -98,12 +98,14 @@
   <aside class="xside">
     <h2>Phòng làm việc – tiếp khách</h2>
     <nav class="vp-kieu" aria-label="Cách xem">
-      <button type="button" data-kieu="anh" class="on">Ảnh gốc</button>
-      <button type="button" data-kieu="3d">Mô hình 3D</button>
+      <button type="button" data-kieu="anh3d" class="on">3D từ ảnh</button>
+      <button type="button" data-kieu="anh">Ảnh gốc</button>
+      <button type="button" data-kieu="3d">Mô hình</button>
     </nav>
+    <p class="hint vp-chi-anh3d">3D dựng trực tiếp từ ảnh gốc: tường, sàn, trần và đồ nội thất lấy đúng màu, đúng chi tiết trong ảnh. Kéo để xoay nhìn các góc, cuộn chuột hoặc chụm 2 ngón để lại gần. Bấm <b>Góc ảnh gốc</b> để về đúng khung hình ban đầu.</p>
     <p class="hint vp-chi-anh">Ảnh gốc văn phòng thương hiệu LOCK&amp;KING, giữ nguyên như bản bạn cung cấp. Bấm vào ảnh để xem cỡ lớn.</p>
     <div class="vp-chi-3d">
-      <p class="hint">Mô hình 3D dựng theo ảnh gốc để xoay xem các góc và thử đổi vật liệu: phòng 3,6 m × 5 m, trần 2,9 m.</p>
+      <p class="hint"><b>Mô hình</b>: dựng lại bằng khối để thử đổi vật liệu: phòng 3,6 m × 5 m, trần 2,9 m.</p>
       <div id="vpOpts" class="vp-opts"></div>
       <button type="button" id="btnVpReset" class="ghost">Khôi phục mẫu chuẩn</button>
     </div>
@@ -111,6 +113,7 @@
   <section class="xcontent">
     <div id="vpAnh" class="vp-anh vp-chi-anh"><a href="van-phong/van-phong-goc.webp" target="_blank" rel="noopener" title="Xem ảnh cỡ lớn">
       <img src="van-phong/van-phong-goc.webp" alt="Văn phòng thương hiệu LOCK&amp;KING – ảnh gốc"></a></div>
+    <div id="vpA3" class="xview vview vp-chi-anh3d" aria-label="3D từ ảnh gốc"></div>
     <div id="vp" class="xview vview vp-chi-3d" aria-label="Văn phòng 3D"><div class="loading">Đang dựng phòng 3D…</div></div>
   </section>
 </main>
@@ -155,6 +158,8 @@
 <script src="js/xe-artwork.js"></script>
 <script src="js/xe-3d.js"></script>
 <script src="js/vp-3d.js"></script>
+<script src="js/vp-anh-goc.js"></script>
+<script src="js/vp-anh3d.js"></script>
 <script src="js/vp-app.js"></script>
 <script src="js/xe-app.js"></script>
 </body>

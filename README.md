@@ -6,7 +6,7 @@ Một phần mềm, **3 chế độ** – chọn bằng nút trên thanh trên c
 |---|---|---|
 | **Kệ trưng bày** | Kệ đảo 3D 4 mặt: chọn sản phẩm từng tầng, đổi màu, sửa banner, xuất PDF / file xem 3D | https://tonytuyenle.github.io/lnk3d/ |
 | **Xe tải quảng cáo** | Xe tải nhẹ 3D dán decal: sửa tên NPP, hotline, khẩu hiệu, màu; xem trước từng tấm; **xuất bản in PDF đúng kích thước thật** | https://tonytuyenle.github.io/lnk3d/#xe |
-| **Văn phòng** | **Ảnh gốc** văn phòng thương hiệu (giữ nguyên, bấm để xem cỡ lớn); kèm lựa chọn **Mô hình 3D**: vách logo phát sáng, bàn làm việc, tủ kính, kệ treo, sofa, bàn trà, cây xanh. Tùy chọn màu tường, tông gỗ, sofa, vật liệu vách logo | https://tonytuyenle.github.io/lnk3d/#vp |
+| **Văn phòng** | **3D từ ảnh**: dựng 3D trực tiếp từ ảnh gốc văn phòng (tường, sàn, trần, ghế, sofa, bàn, cây lấy đúng từ ảnh), kéo để xoay, chụm/cuộn để lại gần; ở **Góc ảnh gốc** khớp từng điểm ảnh với ảnh thật. Kèm **Ảnh gốc** (xem ảnh phẳng) và **Mô hình** (dựng bằng khối để thử đổi màu tường, gỗ, sofa, vách logo) | https://tonytuyenle.github.io/lnk3d/#vp |
 
 Phần mềm nhớ chế độ dùng lần trước. Ảnh phối cảnh có sẵn: `xe-tai/anh-3D/` (7 góc xe) và `van-phong/anh-3D/` (6 góc phòng).
 
@@ -117,6 +117,9 @@ PhanMemThietKe/
     ├── editor.js              Bảng chỉnh sửa bên trái, thư viện sản phẩm
     ├── export.js              Xuất file xem 3D, sao lưu, nhập dữ liệu
     ├── pdf.js                 Xuất PDF phối cảnh 6 trang (trang in A4 ngang)
+    ├── vp-anh-goc.js          Ảnh gốc văn phòng nhúng sẵn (để dựng 3D chạy cả khi mở file trên máy)
+    ├── vp-anh3d.js            3D từ ảnh gốc: ước lượng máy ảnh, chiếu ngược ảnh lên tường/sàn/trần,
+    │                          tách đồ nội thất thành tấm/khối riêng (sửa đường viền trong DO_VAT)
     └── main.js                Khởi động, gắn nút trên thanh trên cùng
 ```
 
