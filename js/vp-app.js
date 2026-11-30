@@ -76,7 +76,7 @@ window.VP_APP = (function () {
     a.href = src; if (im.getAttribute('src') !== src) im.src = src;
   }
   function datPhong(p) {
-    phong = p; ghi(KHOA_PHONG, p);
+    phong = p; phongDangHien = p; ghi(KHOA_PHONG, p);
     const m = document.querySelector('main.app-vp'); m.classList.toggle('phong-showroom', p === 'showroom');
     document.querySelectorAll('.vp-phong [data-phong]').forEach(b => b.classList.toggle('on', b.dataset.phong === p));
     document.getElementById('srBanDao').checked = SR.banDao;
@@ -84,7 +84,7 @@ window.VP_APP = (function () {
     capNhatAnh();
     if (p === 'showroom' && kieu === '3d') datKieu('anh3d'); else if (kieu === 'anh3d') napA3();
   }
-  document.querySelector('.vp-phong').addEventListener('click', e => { const b = e.target.closest('[data-phong]'); if (b && b.dataset.phong !== phong) datPhong(b.dataset.phong); });
+  document.querySelector('.vp-phong').addEventListener('click', e => { const b = e.target.closest('[data-phong]'); if (b && b.dataset.phong !== phong) window.PM_CHE_DO(b.dataset.phong === 'showroom' ? 'sr' : 'vp', true); });
 
   function datKieu(k) {
     kieu = k; ghi(KHOA_KIEU, k);
@@ -97,7 +97,12 @@ window.VP_APP = (function () {
   document.querySelector('.vp-kieu').addEventListener('click', e => { const b = e.target.closest('[data-kieu]'); if (b) datKieu(b.dataset.kieu); });
 
   let daKhoi = false;
-  function khoi() { if (daKhoi) { if (kieu === 'anh3d') napA3(); return; } daKhoi = true; datKieu(kieu); datPhong(phong); }
+  function khoi(p) {
+    if (p && !q0.get('phong')) phong = p;
+    if (daKhoi) { if (p && p !== phongDangHien) datPhong(phong); else if (kieu === 'anh3d') napA3(); return; }
+    daKhoi = true; datKieu(kieu); datPhong(phong);
+  }
+  let phongDangHien = '';
 
   /* 3D từ ảnh gốc: dựng lại khi đổi phòng / bật tắt bàn đảo */
   let a3 = null, daNap = '', lanDau = true;

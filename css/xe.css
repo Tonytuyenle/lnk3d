@@ -99,3 +99,5 @@ body.shot .app-vp .vview { height: 100vh; }
 .sr-chip button:hover { color: #B3261E; }
 .sr-o select { width: 100%; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; background: #fff; }
 .sr-opts .f.chk input { width: auto; flex: none; margin: 0; }
+.modes button { white-space: nowrap; }
+@media (max-width: 1100px) { .modes .dai { display: none; } }

@@ -14,18 +14,21 @@
   let xe = null, D = null, daKhoi = false;
 
   /* ---------- chuyển chế độ ---------- */
-  const CHE_DO = ['ke', 'xe', 'vp'];
+  const CHE_DO = ['ke', 'xe', 'vp', 'sr'];
+  /* 'sr' (Showroom) dùng chung khu Văn phòng, chỉ khác phòng đang xem */
   function datCheDo(m, ghiNho) {
     if (CHE_DO.indexOf(m) < 0) m = 'ke';
-    CHE_DO.forEach(k => document.body.classList.toggle('mode-' + k, k === m));
-    document.querySelectorAll('main[data-app]').forEach(el => el.hidden = el.dataset.app !== m);
+    const app = m === 'sr' ? 'vp' : m;
+    ['ke', 'xe', 'vp'].forEach(k => document.body.classList.toggle('mode-' + k, k === app));
+    document.querySelectorAll('main[data-app]').forEach(el => el.hidden = el.dataset.app !== app);
     document.querySelectorAll('.modes [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     if (ghiNho) { try { localStorage.setItem(KHOA_CHE_DO, m); } catch (e) { } }
     try { history.replaceState(null, '', location.pathname + location.search + (m === 'ke' ? '' : '#' + m)); } catch (e) { }
     if (m === 'xe') khoiXe();
-    else if (m === 'vp') VP_APP.khoi();
+    else if (app === 'vp') VP_APP.khoi(m === 'sr' ? 'showroom' : 'tiepkhach');
     else if (typeof APP !== 'undefined' && APP.view) APP.view.fit();
   }
+  window.PM_CHE_DO = datCheDo;
   document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) datCheDo(b.dataset.mode, true); });
 
   /* ---------- dữ liệu dùng chung: chờ thư viện sản phẩm nạp xong (bản web tải không đồng bộ) ---------- */
