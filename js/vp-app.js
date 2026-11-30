@@ -27,36 +27,93 @@ window.VP_APP = (function () {
     veTuyChon(); if (vp) vp.render(O, { c: LOGO.c, wc: LOGO.wc });
   });
 
-  /* Cách xem: 'anh3d' = 3D dựng từ ảnh gốc (mặc định), 'anh' = ảnh gốc phẳng, '3d' = mô hình tùy chỉnh. Nhớ lựa chọn lần trước. */
-  const KHOA_KIEU = 'van-phong-cach-xem-2', KIEU = ['anh3d', 'anh', '3d'];
-  let kieu = 'anh3d';
-  try { kieu = localStorage.getItem(KHOA_KIEU) || 'anh3d'; } catch (e) { }
+  /* Phòng: 'tiepkhach' | 'showroom'. Cách xem: 'anh3d' = 3D dựng từ ảnh gốc (mặc định), 'anh' = ảnh gốc phẳng,
+     '3d' = mô hình tùy chỉnh (chỉ phòng tiếp khách). Nhớ lựa chọn lần trước. */
+  const KHOA_KIEU = 'van-phong-cach-xem-2', KIEU = ['anh3d', 'anh', '3d'], KHOA_PHONG = 'van-phong-phong', KHOA_SR = 'showroom-lockking';
+  const doc = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ghi = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
   const q0 = new URLSearchParams(location.search);
-  if (q0.has('shot') || q0.has('view')) kieu = '3d';
+  let kieu = doc(KHOA_KIEU) || 'anh3d', phong = q0.get('phong') || doc(KHOA_PHONG) || 'tiepkhach';
+  if (q0.has('shot') || q0.has('view')) { kieu = '3d'; phong = 'tiepkhach'; }
   if (q0.has('a3')) kieu = 'anh3d';
   if (KIEU.indexOf(kieu) < 0) kieu = 'anh3d';
+  if (phong !== 'showroom') phong = 'tiepkhach';
+  if (phong === 'showroom' && kieu === '3d') kieu = 'anh3d';
+
+  /* bày sản phẩm showroom */
+  let SR = { banDao: true, chon: JSON.parse(JSON.stringify(VP_CANH.SR_MAC_DINH)) };
+  try { const l = JSON.parse(doc(KHOA_SR) || 'null'); if (l && l.chon) SR = Object.assign(SR, l); } catch (e) { }
+  if (q0.get('bandao') === '0') SR.banDao = false;
+  const luuSR = () => ghi(KHOA_SR, JSON.stringify(SR));
+  const dsSP = () => { const P = {}; (window.SP_CO_SAN || []).forEach(p => P[p.id] = p); if (typeof APP !== 'undefined' && APP && APP.P) Object.assign(P, APP.P); return P; };
+  const canh = () => phong === 'showroom' ? VP_CANH.showroom({ banDao: SR.banDao }) : VP_CANH.tiepKhach();
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  function veKe() {
+    const P = dsSP(), ke = canh().ke || [], ds = Object.values(P);
+    document.getElementById('srKe').innerHTML = ke.map(k => `<div class="sr-o" data-o="${k.id}"><b>${esc(k.ten)}</b>
+      <div class="sr-chips">${(SR.chon[k.id] || []).map((id, i) => P[id] ? `<span class="sr-chip" title="${esc(P[id].name)}"><img src="${P[id].img}" alt="">${esc(P[id].name.length > 18 ? P[id].name.slice(0, 17) + '…' : P[id].name)}<button type="button" data-xoa="${i}" aria-label="Bỏ">×</button></span>` : '').join('')}</div>
+      <select data-them><option value="">+ Thêm sản phẩm…</option>${ds.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>`).join('');
+  }
+  let henSP = 0;
+  function doiSP() {
+    luuSR(); veKe();
+    clearTimeout(henSP); henSP = setTimeout(() => { if (a3 && phong === 'showroom') a3.datSanPham(SR.chon, dsSP()); }, 120);
+  }
+  document.getElementById('srKe').addEventListener('click', e => {
+    const b = e.target.closest('[data-xoa]'); if (!b) return;
+    const o = b.closest('[data-o]').dataset.o; (SR.chon[o] = SR.chon[o] || []).splice(+b.dataset.xoa, 1); doiSP();
+  });
+  document.getElementById('srKe').addEventListener('change', e => {
+    const s = e.target.closest('[data-them]'); if (!s || !s.value) return;
+    const o = s.closest('[data-o]').dataset.o; (SR.chon[o] = SR.chon[o] || []).push(s.value); doiSP();
+  });
+  document.getElementById('btnSrReset').addEventListener('click', () => { SR.chon = JSON.parse(JSON.stringify(VP_CANH.SR_MAC_DINH)); doiSP(); });
+  document.getElementById('srBanDao').addEventListener('change', e => { SR.banDao = e.target.checked; luuSR(); veKe(); capNhatAnh(); if (a3) napA3(); });
+
+  function capNhatAnh() {
+    const src = canh().anh, a = document.querySelector('#vpAnh a'), im = document.querySelector('#vpAnh img');
+    a.href = src; if (im.getAttribute('src') !== src) im.src = src;
+  }
+  function datPhong(p) {
+    phong = p; ghi(KHOA_PHONG, p);
+    const m = document.querySelector('main.app-vp'); m.classList.toggle('phong-showroom', p === 'showroom');
+    document.querySelectorAll('.vp-phong [data-phong]').forEach(b => b.classList.toggle('on', b.dataset.phong === p));
+    document.getElementById('srBanDao').checked = SR.banDao;
+    if (p === 'showroom') veKe();
+    capNhatAnh();
+    if (p === 'showroom' && kieu === '3d') datKieu('anh3d'); else if (kieu === 'anh3d') napA3();
+  }
+  document.querySelector('.vp-phong').addEventListener('click', e => { const b = e.target.closest('[data-phong]'); if (b && b.dataset.phong !== phong) datPhong(b.dataset.phong); });
+
   function datKieu(k) {
-    kieu = k; try { localStorage.setItem(KHOA_KIEU, k); } catch (e) { }
+    kieu = k; ghi(KHOA_KIEU, k);
     const m = document.querySelector('main.app-vp');
     KIEU.forEach(x => m.classList.toggle('kieu-' + x, x === k));
     document.querySelectorAll('.vp-kieu [data-kieu]').forEach(b => b.classList.toggle('on', b.dataset.kieu === k));
     if (k === '3d') dung3D();
-    if (k === 'anh3d') dungA3();
+    if (k === 'anh3d') napA3();
   }
   document.querySelector('.vp-kieu').addEventListener('click', e => { const b = e.target.closest('[data-kieu]'); if (b) datKieu(b.dataset.kieu); });
 
-  function khoi() { datKieu(kieu); }
+  let daKhoi = false;
+  function khoi() { if (daKhoi) { if (kieu === 'anh3d') napA3(); return; } daKhoi = true; datKieu(kieu); datPhong(phong); }
 
-  /* 3D từ ảnh gốc */
-  let a3 = null;
-  function dungA3() {
-    if (a3) { a3.fit(); return; }
-    a3 = VPAnh3D.mount(document.getElementById('vpA3'));
+  /* 3D từ ảnh gốc: dựng lại khi đổi phòng / bật tắt bàn đảo */
+  let a3 = null, daNap = '', lanDau = true;
+  async function napA3() {
+    const el = document.getElementById('vpA3');
+    if (!a3) a3 = VPAnh3D.mount(el);
+    const khoa = phong + (phong === 'showroom' ? (SR.banDao ? '+dao' : '') : '');
+    if (khoa === daNap) { a3.fit(); return; }
+    daNap = khoa;
+    if (phong === 'showroom') { const t0 = Date.now(); while (!window.SP_CO_SAN && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 60)); }
+    const ok = await a3.nap(canh(), phong === 'showroom' ? { chon: SR.chon, P: dsSP() } : null).catch(e => { daNap = ''; throw e; });
+    if (!ok) return;
     const q = new URLSearchParams(location.search);
-    a3.xong.then(() => {
-      if (q.has('a3')) { const [y, p, g] = q.get('a3').split(',').map(Number); a3.setGoc(y || 0, p || 0, g || 0); if (q.has('a3shot')) document.body.classList.add('shot'); document.body.dataset.a3 = 'xong'; }
-      else a3.lacMo();
-    });
+    if (q.has('a3')) { const [y, p, g] = q.get('a3').split(',').map(Number); a3.setGoc(y || 0, p || 0, g || 0); if (q.has('a3shot')) document.body.classList.add('shot'); document.body.dataset.a3 = 'xong'; }
+    else if (lanDau) a3.lacMo();
+    lanDau = false;
   }
 
   let dangDung = false;

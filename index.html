@@ -96,15 +96,26 @@
 <!-- ===== CHẾ ĐỘ VĂN PHÒNG ===== -->
 <main class="app app-xe app-vp" data-app="vp" hidden>
   <aside class="xside">
-    <h2>Phòng làm việc – tiếp khách</h2>
+    <nav class="vp-phong" aria-label="Chọn phòng">
+      <button type="button" data-phong="tiepkhach" class="on">Phòng tiếp khách</button>
+      <button type="button" data-phong="showroom">Showroom trưng bày</button>
+    </nav>
     <nav class="vp-kieu" aria-label="Cách xem">
       <button type="button" data-kieu="anh3d" class="on">3D từ ảnh</button>
       <button type="button" data-kieu="anh">Ảnh gốc</button>
-      <button type="button" data-kieu="3d">Mô hình</button>
+      <button type="button" data-kieu="3d" class="vp-chi-tiepkhach">Mô hình</button>
     </nav>
     <p class="hint vp-chi-anh3d">3D dựng trực tiếp từ ảnh gốc: tường, sàn, trần và đồ nội thất lấy đúng màu, đúng chi tiết trong ảnh. Kéo để xoay nhìn các góc, cuộn chuột hoặc chụm 2 ngón để lại gần. Bấm <b>Góc ảnh gốc</b> để về đúng khung hình ban đầu.</p>
-    <p class="hint vp-chi-anh">Ảnh gốc văn phòng thương hiệu LOCK&amp;KING, giữ nguyên như bản bạn cung cấp. Bấm vào ảnh để xem cỡ lớn.</p>
-    <div class="vp-chi-3d">
+    <p class="hint vp-chi-anh">Ảnh gốc giữ nguyên như bản bạn cung cấp. Bấm vào ảnh để xem cỡ lớn.</p>
+    <div class="vp-chi-showroom sr-opts">
+      <label class="f chk"><input type="checkbox" id="srBanDao" checked><span>Có bàn đảo ở giữa phòng</span></label>
+      <div class="vp-chi-anh3d">
+        <h3 class="sr-h">Sản phẩm trên kệ <small>tự chia đều, tự vừa chiều cao ô kệ</small></h3>
+        <div id="srKe" class="sr-ke"></div>
+        <button type="button" id="btnSrReset" class="ghost">Khôi phục cách bày mẫu</button>
+      </div>
+    </div>
+    <div class="vp-chi-3d vp-chi-tiepkhach">
       <p class="hint"><b>Mô hình</b>: dựng lại bằng khối để thử đổi vật liệu: phòng 3,6 m × 5 m, trần 2,9 m.</p>
       <div id="vpOpts" class="vp-opts"></div>
       <button type="button" id="btnVpReset" class="ghost">Khôi phục mẫu chuẩn</button>
@@ -112,7 +123,7 @@
   </aside>
   <section class="xcontent">
     <div id="vpAnh" class="vp-anh vp-chi-anh"><a href="van-phong/van-phong-goc.webp" target="_blank" rel="noopener" title="Xem ảnh cỡ lớn">
-      <img src="van-phong/van-phong-goc.webp" alt="Văn phòng thương hiệu LOCK&amp;KING – ảnh gốc"></a></div>
+      <img src="van-phong/van-phong-goc.webp" alt="Ảnh gốc phòng LOCK&amp;KING"></a></div>
     <div id="vpA3" class="xview vview vp-chi-anh3d" aria-label="3D từ ảnh gốc"></div>
     <div id="vp" class="xview vview vp-chi-3d" aria-label="Văn phòng 3D"><div class="loading">Đang dựng phòng 3D…</div></div>
   </section>
@@ -160,6 +171,7 @@
 <script src="js/vp-3d.js"></script>
 <script src="js/vp-anh-goc.js"></script>
 <script src="js/vp-anh3d.js"></script>
+<script src="js/vp-canh.js"></script>
 <script src="js/vp-app.js"></script>
 <script src="js/xe-app.js"></script>
 </body>

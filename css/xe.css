@@ -67,9 +67,9 @@ body.shot .app-vp .vview { height: 100vh; }
 }
 
 /* Văn phòng: ảnh gốc / mô hình 3D */
-.vp-kieu { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
-.vp-kieu button { flex: 1; min-width: 0; white-space: nowrap; border: 0; background: transparent; padding: 7px 10px; border-radius: 7px; color: var(--muted); }
-.vp-kieu button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.vp-kieu, .vp-phong { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.vp-kieu button, .vp-phong button { flex: 1; min-width: 0; white-space: nowrap; border: 0; background: transparent; padding: 7px 10px; border-radius: 7px; color: var(--muted); }
+.vp-kieu button.on, .vp-phong button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
 .app-vp:not(.kieu-3d) .vp-chi-3d, .app-vp:not(.kieu-anh) .vp-chi-anh, .app-vp:not(.kieu-anh3d) .vp-chi-anh3d { display: none !important; }
 .vp-anh { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #1b1c1e; padding: 12px; }
 .vp-anh a { display: block; max-width: 100%; max-height: 100%; }
@@ -82,3 +82,20 @@ body.shot .app-vp .vview { height: 100vh; }
 @media (max-width: 900px) {
   .app-vp #vpA3 { height: auto; min-height: 0; aspect-ratio: 1448 / 1190; }
 }
+
+/* chọn phòng + bày sản phẩm showroom */
+.app-vp:not(.phong-showroom) .vp-chi-showroom, .app-vp.phong-showroom .vp-chi-tiepkhach { display: none !important; }
+.vp-phong button { font-weight: 600; }
+.sr-opts { display: flex; flex-direction: column; gap: 10px; }
+.sr-h { margin: 4px 0 0; font-size: 14px; }
+.sr-h small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.sr-ke { display: flex; flex-direction: column; gap: 8px; }
+.sr-o { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.sr-o > b { font-size: 12.5px; }
+.sr-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sr-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 4px 2px 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.sr-chip img { width: 26px; height: 26px; object-fit: contain; }
+.sr-chip button { border: 0; background: transparent; padding: 0 4px; font-size: 14px; line-height: 1; color: var(--muted); cursor: pointer; }
+.sr-chip button:hover { color: #B3261E; }
+.sr-o select { width: 100%; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; background: #fff; }
+.sr-opts .f.chk input { width: auto; flex: none; margin: 0; }
