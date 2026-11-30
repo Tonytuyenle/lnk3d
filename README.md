@@ -13,6 +13,8 @@ Phần mềm thiết kế **kệ đảo trưng bày 3D** cho LOCK&KING: chọn s
 - Mỗi người lưu dữ liệu riêng trong trình duyệt của mình (giống bản trên máy). Chuyển cho nhau bằng **Sao lưu** → **Nhập dữ liệu**.
 - Mỗi lần đẩy code mới lên nhánh `main` của kho GitHub, link này tự cập nhật sau khoảng 1 phút.
 
+**Thiết kế dán xe tải (xe 3D + bản in đúng kích thước):** https://tonytuyenle.github.io/lnk3d/xe-tai/ – mã nguồn trong thư mục `xe-tai/`.
+
 **Trên claude.ai (dùng chung cả nhóm):** https://claude.ai/artifact/XhaGb5uKqEvpeLZmmtGZqN
 - Mẫu kệ và sản phẩm thêm mới lưu chung: ai lưu thì người khác mở link là thấy.
 - Người được chia sẻ ở mức *Chỉ xem* thì xem được nhưng không lưu thay đổi.
