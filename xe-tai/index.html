@@ -2,57 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1C5A42">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thiết kế dán xe tải – LOCK&amp;KING</title>
-<link rel="stylesheet" href="css/style.css">
-<script>
-  function hienLoi(m) {
-    var b = document.getElementById('loiBanner');
-    if (!b) { b = document.createElement('div'); b.id = 'loiBanner';
-      b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#B3261E;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.45 Arial,sans-serif';
-      (document.body || document.documentElement).appendChild(b); }
-    b.textContent = 'Lỗi: ' + m + ' — hãy chụp màn hình này gửi người hỗ trợ.';
-  }
-  window.addEventListener('error', function (e) { hienLoi(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
-</script>
+<!-- Phần thiết kế xe tải đã gộp vào Phần mềm thiết kế: chuyển thẳng sang chế độ Xe tải -->
+<meta http-equiv="refresh" content="0; url=../#xe">
+<script>location.replace('../' + location.search + '#xe');</script>
 </head>
-<body>
-<header class="top">
-  <div class="brand"><img id="logo" alt="LOCK&amp;KING"><div><b>Thiết kế dán xe tải</b><span>Xe phân phối LOCK&amp;KING</span></div></div>
-  <div class="actions">
-    <button type="button" id="btnIn" class="primary" title="Mở bản in đúng kích thước thật, mỗi tấm một trang – chọn Lưu dưới dạng PDF">Xuất bản in PDF</button>
-  </div>
-</header>
-
-<main class="app">
-  <aside class="side">
-    <h2>Nội dung trên xe</h2>
-    <label class="f"><span>Tên nhà phân phối</span><input id="npp" data-k="npp" autocomplete="off"></label>
-    <label class="f"><span>Hotline</span><input id="hotline" data-k="hotline" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="off"><small>Để trống thì trên xe hiện dấu chấm để điền sau</small></label>
-    <div class="two">
-      <label class="f"><span>Khẩu hiệu – dòng 1</span><input data-k="slogan1"></label>
-      <label class="f"><span>Khẩu hiệu – dòng 2</span><input data-k="slogan2"></label>
-    </div>
-    <label class="f"><span>Câu phụ (chữ viết tay)</span><input data-k="sub"></label>
-    <label class="f"><span>Dòng nhóm sản phẩm</span><input data-k="nhom"></label>
-    <div class="f"><span>Màu thiết kế</span><div class="themes" id="themes"></div></div>
-    <button type="button" id="btnReset" class="ghost">Khôi phục nội dung mẫu</button>
-    <p class="hint">Xe mẫu: xe tải nhỏ thùng kín nhôm, thùng dài 3 m × rộng 1,65 m × cao 1,78 m. Mỗi bên hông 2 tấm dán (trên – dưới), cửa sau 2 cánh dán liền một tấm, 2 tem cửa cabin.</p>
-  </aside>
-
-  <section class="content">
-    <div id="xe" class="xe" aria-label="Xe tải 3D"><div class="loading">Đang tải xe 3D…</div></div>
-    <div class="flat">
-      <h2>Bản dán phẳng <small>kích thước thật để gửi xưởng in</small></h2>
-      <div id="previews" class="previews"></div>
-    </div>
-  </section>
-</main>
-
-<script src="js/du-lieu.js"></script>
-<script src="js/artwork.js"></script>
-<script src="js/truck3d.js"></script>
-<script src="js/app.js"></script>
+<body style="font-family:Arial,sans-serif;padding:24px">
+  Đang mở <a href="../#xe">Phần mềm thiết kế – chế độ Xe tải quảng cáo</a>…
 </body>
 </html>

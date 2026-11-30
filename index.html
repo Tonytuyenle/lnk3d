@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#6F8F5E">
 <title>Phần mềm thiết kế – LOCK&amp;KING</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/xe.css">
 <script>
   /* Báo lỗi ngay trên màn hình (viết kiểu JS cũ để chạy được cả trên trình duyệt đời cũ) */
   function hienLoi(m) {
@@ -25,16 +26,23 @@
 <header class="top">
   <div class="brand">
     <img id="brandLogo" alt="LOCK&amp;KING">
-    <div><b>Phần mềm thiết kế</b><span>Kệ trưng bày LOCK&amp;KING</span></div>
+    <div><b>Phần mềm thiết kế</b><span>Kệ trưng bày · Xe tải LOCK&amp;KING</span></div>
   </div>
-  <div class="designbar">
+  <nav class="modes" aria-label="Chọn loại thiết kế">
+    <button type="button" data-mode="ke" class="on">Kệ trưng bày</button>
+    <button type="button" data-mode="xe">Xe tải quảng cáo</button>
+  </nav>
+  <div class="designbar ke-only">
     <label for="designSel" class="lbl">Mẫu kệ</label>
     <select id="designSel"></select>
     <button type="button" id="btnNew">+ Mẫu mới</button>
     <button type="button" id="btnDup">Nhân bản</button>
     <button type="button" id="btnDel" class="ghost">Xóa</button>
   </div>
-  <div class="actions">
+  <div class="actions xe-only">
+    <button type="button" id="btnInXe" class="primary" title="Bản in đúng kích thước thật, mỗi tấm dán một trang – chọn Lưu dưới dạng PDF">Xuất bản in PDF</button>
+  </div>
+  <div class="actions ke-only">
     <button type="button" id="btnPDF" class="primary" title="Tạo PDF 6 trang phối cảnh của mẫu kệ đang mở">Xuất PDF</button>
     <button type="button" id="btnExport" title="Tải về một file HTML để gửi cho mọi người xem và xoay kệ 3D">Xuất file xem 3D</button>
     <button type="button" id="btnBackup" title="Tải về toàn bộ mẫu kệ và sản phẩm đã thêm">Sao lưu</button>
@@ -57,6 +65,31 @@
     <div class="status" id="status">Sẵn sàng</div>
   </aside>
   <section id="view" class="view" aria-label="Xem kệ 3D"><div class="loading">Đang tải kệ 3D và thư viện sản phẩm…<br><small>Lần đầu mở cần tải khoảng 3,6 MB</small></div></section>
+</main>
+
+<!-- ===== CHẾ ĐỘ XE TẢI QUẢNG CÁO ===== -->
+<main class="app app-xe" hidden>
+  <aside class="xside">
+    <h2>Nội dung trên xe</h2>
+    <label class="f"><span>Tên nhà phân phối</span><input data-xk="npp" autocomplete="off"></label>
+    <label class="f"><span>Hotline</span><input data-xk="hotline" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="off"><small>Để trống thì trên xe hiện dấu chấm để điền sau</small></label>
+    <div class="two">
+      <label class="f"><span>Khẩu hiệu – dòng 1</span><input data-xk="slogan1"></label>
+      <label class="f"><span>Khẩu hiệu – dòng 2</span><input data-xk="slogan2"></label>
+    </div>
+    <label class="f"><span>Câu phụ (chữ viết tay)</span><input data-xk="sub"></label>
+    <label class="f"><span>Dòng nhóm sản phẩm</span><input data-xk="nhom"></label>
+    <div class="f"><span>Màu thiết kế</span><div class="xthemes" id="xeThemes"></div></div>
+    <button type="button" id="btnXeReset" class="ghost">Khôi phục nội dung mẫu</button>
+    <p class="hint">Xe mẫu: xe tải nhẹ cabin lật, thùng kín nhôm dài 3 m × rộng 1,65 m × cao 1,8 m. Mỗi bên hông 2 tấm dán (trên – dưới), cửa sau 2 cánh dán liền một tấm, 2 tem cửa cabin. Bấm <b>Xuất bản in PDF</b> để có file đúng kích thước gửi xưởng in.</p>
+  </aside>
+  <section class="xcontent">
+    <div id="xe" class="xview" aria-label="Xe tải 3D"><div class="loading">Đang dựng xe tải 3D…</div></div>
+    <div class="xflat">
+      <h2>Bản dán phẳng <small>kích thước thật để gửi xưởng in</small></h2>
+      <div id="xePreviews" class="xpreviews"></div>
+    </div>
+  </section>
 </main>
 
 <dialog id="dlgUp">
@@ -96,5 +129,8 @@
 <script src="js/export.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/main.js"></script>
+<script src="js/xe-artwork.js"></script>
+<script src="js/xe-3d.js"></script>
+<script src="js/xe-app.js"></script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+/* =====================================================================
+   xe.css – Chế độ "Xe tải quảng cáo" + nút chuyển chế độ
+   (khung xe 3D có CSS riêng trong js/xe-3d.js)
+   ===================================================================== */
+
+/* nút chuyển chế độ trên thanh trên cùng */
+.modes { display: flex; flex: none; padding: 3px; gap: 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.modes button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font-size: 13px; color: var(--muted); }
+.modes button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.modes button:hover:not(.on) { color: var(--ink); }
+
+/* chỉ hiện phần của chế độ đang dùng */
+body.mode-ke .xe-only, body.mode-xe .ke-only { display: none !important; }
+main.app[hidden] { display: none !important; }
+
+/* khu làm việc xe tải */
+.app-xe { grid-template-columns: 330px 1fr; }
+.app-xe .xside { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.app-xe h2 { margin: 0; font-size: 16px; }
+.app-xe h2 small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.app-xe .f input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.xthemes { display: flex; gap: 8px; flex-wrap: wrap; }
+.xthemes button { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 12.5px; padding: 6px 10px; }
+.xthemes button i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+.xthemes button.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.app-xe .xcontent { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.app-xe .xview { position: relative; flex: none; height: 64vh; min-height: 360px; }
+.app-xe .xflat { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.xpreviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.xpv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.xpv .frame { width: 100%; overflow: hidden; border-radius: 6px; position: relative; background: repeating-conic-gradient(#eef1ef 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.xpv .frame > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.xpv b { font-size: 13px; }
+.xpv span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* chế độ chụp ảnh phối cảnh: #xe&shot */
+body.shot .top, body.shot .app-xe .xside, body.shot .app-xe .xflat, body.shot .xe-bar, body.shot .xe-note { display: none !important; }
+body.shot .app-xe { display: block; height: 100vh; }
+body.shot .app-xe .xview { height: 100vh; }
+
+@media (max-width: 900px) {
+  .modes { order: 2; }
+  .modes button { padding: 7px 10px; }
+  .app-xe { display: flex; flex-direction: column; }
+  .app-xe .xcontent { order: -1; overflow: visible; }
+  .app-xe .xview { height: 52vh; height: 52svh; min-height: 300px; }
+  .app-xe .xside { border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .app-xe .f input { font-size: 16px; }
+  .xpreviews { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .modes { flex: 1 1 100%; order: 2; }
+  .modes button { flex: 1; }
+}
